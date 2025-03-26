@@ -1053,9 +1053,9 @@ EOF
 }
 
 ## locate_project_dir() - locate directory with Cqfdfile (or .cqfdrc, or legacy
-# .cqfd) upwards
+# .cqfd) upwards, or fall back to the current directory
 # stdout: the path to the Cqfdfile (or .cqfdrc, or legacy .cqfd) parent
-# directory
+# directory, or to the current directory
 locate_project_dir() {
 	local dir
 
@@ -1086,7 +1086,7 @@ locate_project_dir() {
 		dir="$(dirname "$dir")"
 	done
 
-	return 1
+	realpath "$PWD"
 }
 
 ## load_config() - load build settings from Cqfdfile
@@ -1130,7 +1130,38 @@ load_config() {
 	# make an absolute path and check if it is a file
 	if ! cqfdfile="$(realpath "$cqfdfile")" || \
 	   [ ! -f "$cqfdfile" ]; then
-		die "Cqfdfile: Missing or not a file!"
+		# Cqfdfile is required up to cqfd6 (not included)
+		if [ "$COMPAT" -lt 6 ]; then
+			die "Cqfdfile: Missing or not a file!"
+		fi
+
+		# use working directory
+		build_workdir="$workdir"
+
+		# run shell as command
+		build_command="$cqfd_shell"
+
+		# use docker/Dockerfile as Dockerfile
+		local dockerfile
+		dockerfile="$dockerdir/docker/Dockerfile"
+		# the Dockerfile does not exist
+		if ! cqfd_dockerfile="$(cd "$project_dir" && \
+				        realpath "$dockerfile" 2>/dev/null)" || \
+		   [ ! -f "$cqfd_dockerfile" ]; then
+			die "$dockerfile: Missing Dockerfile!"
+		fi
+
+		# use cqfd-%Un:%Dh as image
+		local Un
+		local Dh
+		# shellcheck disable=SC2001
+		Un="$USER"
+		Dh=$(sha256sum "$cqfd_dockerfile" | cut -b 1-7)
+		project_tag="%Un"
+		# shellcheck disable=SC2001
+		cqfd_image=$(sed -e 's!%Un!'"$Un"'!g;' <<<"$project_tag")
+		cqfd_image="$(sanitize "cqfd-$cqfd_image:$Dh")"
+		return
 	fi
 
 	# parse Cqfdfile
