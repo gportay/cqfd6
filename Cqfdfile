@@ -19,6 +19,10 @@ files='AUTHORS \
        samples/Dockerfile.Yocto:scarthgap \
 '
 
+[sphinx]
+dockerfile='.cqfd/sphinx/Dockerfile'
+command='make -C doc html'
+
 [deb]
 dockerfile='docker/deb/Dockerfile'
 docker_run_args="--volume $HOME:$HOME"

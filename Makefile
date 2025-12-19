@@ -3,6 +3,7 @@
 PREFIX ?= /usr/local
 VERSION ?= $(shell bash cqfd --version)
 COMPAT ?= $(shell bash cqfd --compatibility)
+MAKEFLAGS += --no-print-directory
 
 .PHONY: all help doc man install uninstall test tests check clean maintainer-clean sources FORCE
 
@@ -21,8 +22,9 @@ help:
 	@echo "   maintainer-clean: Delete almost everything"
 	@echo "   sources:          Make sources needed for packaging"
 
+doc: PATH := $(CURDIR):$(PATH)
 doc:
-	$(MAKE) -C $@ html
+	cqfd6 --build sphinx
 
 man: cqfd.1.gz Cqfdfile.5.gz
 
