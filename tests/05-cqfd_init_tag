@@ -43,7 +43,7 @@ fi
 tag="%Un-%Po-%Pn-%Bd-%DH-$random"
 sed -e "s!^tag=.*\$!tag='$tag'!" -i Cqfdfile
 dh="$(sha256sum .cqfd/fedora/Dockerfile | cut -b 1-64)"
-image="cqfd-$un-$un-cqfd-test-fedora-$dh-$random"
+image="cqfd-$un-$un-cqfd-test-docker-$dh-$random"
 dh="$(sha256sum .cqfd/fedora/Dockerfile | cut -b 1-7)"
 if "${cqfd_docker[@]}" inspect "$image:$dh" &>/dev/null; then
 	jtest_log info "${cqfd_docker[-1]} registry contains image named: $image:$dh, removing..."
@@ -52,8 +52,8 @@ if "${cqfd_docker[@]}" inspect "$image:$dh" &>/dev/null; then
 	fi
 fi
 
-jtest_prepare "run cqfd init with tag and distro should build templated image"
-sed -e "s/\[build\]/[build]\ndistro='fedora'/" -i Cqfdfile
+jtest_prepare "run cqfd init with tag and dockerfile should build templated image"
+sed -e "s,\[build\],[build]\ndockerfile='.cqfd/fedora/Dockerfile'," -i Cqfdfile
 if cqfd init && \
    "${cqfd_docker[@]}" inspect "$image:$dh" &>/dev/null; then
 	jtest_result pass
