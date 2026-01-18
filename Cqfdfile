@@ -20,15 +20,15 @@ files='AUTHORS \
 '
 
 [deb]
-dockerfile='.cqfd/deb/Dockerfile'
+dockerfile='docker/deb/Dockerfile'
 docker_run_args="--volume $HOME:$HOME"
 command='sh make-deb.sh'
 
 [pkg]
-dockerfile='.cqfd/pkg/Dockerfile'
+dockerfile='docker/pkg/Dockerfile'
 command='sh make-pkg.sh'
 
 [rpm]
-dockerfile='.cqfd/rpm/Dockerfile'
+dockerfile='docker/rpm/Dockerfile'
 docker_run_args="--volume $PWD/rpmbuild:$HOME/rpmbuild --volume $PWD/cqfd6.spec:$HOME/rpmbuild/SPECS/cqfd6.spec"
 command='sh make-rpm.sh'

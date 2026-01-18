@@ -84,7 +84,7 @@ _cqfd6() {
 		COMPREPLY=($(compgen -W "linux/amd64 linux/arm/v6 linux/arm/v7 linux/arm64 linux/ppc64le linux/riscv64 linux/s390x" -- "$cur"))
 		return
 		;;
-	-C|--directory|-w|--working-directory|-d|--cqfd-directory)
+	-C|--directory|-w|--working-directory)
 		_filedir -d
 		return
 		;;
@@ -97,7 +97,7 @@ _cqfd6() {
 		# before we list the flavors, forward the options locating the
 		# Cqfdfile, in order; cqfd looks it up as it does to build
 		for ((i = 1; i + 1 < cword; i++)); do
-			if [[ ${words[i]} == @(-C|--directory|-d|--cqfd-directory|-f|--cqfdfile) ]]; then
+			if [[ ${words[i]} == @(-C|--directory|-f|--cqfdfile) ]]; then
 				cqfd_opts+=("${words[i]}" "$(dequote "${words[i+1]}")")
 				((i++))
 			fi
@@ -115,7 +115,7 @@ _cqfd6() {
 		;;
 	esac
 
-	local opts="-C --directory -w --working-directory -d --cqfd-directory -f --cqfdfile -b --build -q --quiet --reinit --release --platform -y --yes"
+	local opts="-C --directory -w --working-directory -f --cqfdfile -b --build -q --quiet --reinit --release --platform -y --yes"
 	local cmds="--init --deinit --ls --gc --flavors -v --version --compatibility -D --verbose -h --help"
 
 	local compat
@@ -167,7 +167,7 @@ _cqfd6() {
 	fi
 
 	local wordbreaks=":=<>&"
-	local optargs="@(-C|--directory|-w|--working-directory|-d|--cqfd-directory|-f|--cqfdfile|-b|--build|--platform)"
+	local optargs="@(-C|--directory|-w|--working-directory|-f|--cqfdfile|-b|--build|--platform)"
 	local args
 	_count_args "$wordbreaks" "$optargs"
 	if ((args > 1)); then

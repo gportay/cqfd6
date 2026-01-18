@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# validate the behavior of cqfd with alternate file and directory, from a subdirectory
+# validate the behavior of cqfd with alternate file, from a subdirectory
 
 set -o pipefail
 
@@ -12,55 +12,55 @@ sed -e "/\[build\]/,/^$/s,^command=.*$,command='pwd'," Cqfdfile.orig >Cqfdfile
 extdir="external/dir"
 mkdir -p "$extdir"
 
-# move .cqfd and Cqfdfile
-mv .cqfd "$extdir/cqfd"
+# move docker and Cqfdfile
+mv docker "$extdir/docker"
 mv Cqfdfile "$extdir/Cqfdfile"
 
-jtest_prepare "run cqfd from a subdirectory with options -f and -d using path relative to subdirectory should pass"
-if cqfd -C "$extdir" -d cqfd -f Cqfdfile | grep "^$PWD/$extdir$"; then
+jtest_prepare "run cqfd from a subdirectory with option -f using path relative to subdirectory should pass"
+if cqfd -C "$extdir" -f Cqfdfile | grep "^$PWD/$extdir$"; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-jtest_prepare "run cqfd with options -f and -d using relative path should pass"
-if cqfd -d "$extdir/cqfd" -f "$extdir/Cqfdfile" | grep "^$PWD$"; then
+jtest_prepare "run cqfd with option -f using relative path should pass"
+if cqfd -f "$extdir/Cqfdfile" | grep "^$PWD$"; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-jtest_prepare "run cqfd with options -f and -d using absolute path should pass"
-if cqfd -d "$PWD/$extdir/cqfd" -f "$PWD/$extdir/Cqfdfile" | grep "^$PWD$"; then
+jtest_prepare "run cqfd with option -f using absolute path should pass"
+if cqfd -f "$PWD/$extdir/Cqfdfile" | grep "^$PWD$"; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-jtest_prepare "run cqfd from a subdirectory with environments CQFDFILE and CQFD_DIR using relative path to subdirectory should pass"
-if env CQFD_DIR=cqfd CQFDFILE=Cqfdfile cqfd -C "$extdir" | grep "^$PWD/$extdir$"; then
+jtest_prepare "run cqfd from a subdirectory with environment CQFDFILE using relative path to subdirectory should pass"
+if env CQFDFILE=Cqfdfile cqfd -C "$extdir" | grep "^$PWD/$extdir$"; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-jtest_prepare "run cqfd with environments CQFDFILE and CQFD_DIR using relative path should pass"
-if env CQFD_DIR="$extdir/cqfd" CQFDFILE="$extdir/Cqfdfile" cqfd | grep "^$PWD$"; then
+jtest_prepare "run cqfd with environment CQFDFILE using relative path should pass"
+if env CQFDFILE="$extdir/Cqfdfile" cqfd | grep "^$PWD$"; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-jtest_prepare "run cqfd from a subdirectory with environments CQFDFILE and CQFD_DIR using absolute path should pass"
-if env CQFD_DIR="$PWD/$extdir/cqfd" CQFDFILE="$PWD/$extdir/Cqfdfile" cqfd | grep "^$PWD$"; then
+jtest_prepare "run cqfd from a subdirectory with environment CQFDFILE using absolute path should pass"
+if env CQFDFILE="$PWD/$extdir/Cqfdfile" cqfd | grep "^$PWD$"; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-# moveback Cqfdfile and .cqfd
+# moveback Cqfdfile and docker
 mv "$extdir/Cqfdfile" Cqfdfile
-mv "$extdir/cqfd" .cqfd
+mv "$extdir/docker" docker
 
 # restore Cqfdfile
 mv Cqfdfile.orig Cqfdfile

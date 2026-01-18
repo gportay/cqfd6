@@ -5,10 +5,10 @@
 set -o pipefail
 
 # backup Dockerfile and Cqfdfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 mv Cqfdfile Cqfdfile.orig
 
-cp .cqfd/docker/Dockerfile.multi_platform .cqfd/docker/Dockerfile
+cp docker/Dockerfile.multi_platform docker/Dockerfile
 cp Cqfdfile-multi_platform Cqfdfile
 
 native_machine=x86_64
@@ -85,7 +85,7 @@ fi
 
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd init; then

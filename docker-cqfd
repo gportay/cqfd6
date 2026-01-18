@@ -59,8 +59,7 @@ Options:
       --release                          Release software.
       --platform string                  Set target platform.
   -f, --cqfdfile string                  Use file as config file (default Cqfdfile).
-  -d, --cqfd-directory string            Use directory as cqfd directory (default .cqfd).
-  -w, --working-directory string         Use directory as working directory (default parent of .cqfd).
+  -w, --working-directory string         Use directory as working directory (default parent of Cqfdfile).
   -C, --directory string                 Use the specified working directory.
   -b, --build string                     Target a specific build flavor.
   -q, --quiet                            Turn on quiet mode.

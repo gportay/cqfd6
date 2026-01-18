@@ -12,7 +12,7 @@ else
 fi
 
 # backup Dockerfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 
 jtest_prepare "run cqfd --init without a Dockerfile should fail"
 if ! cqfd --init; then
@@ -22,7 +22,7 @@ else
 fi
 
 jtest_prepare "run cqfd --init with a broken Dockerfile symlink should fail"
-ln -sf Dockerfile.broken .cqfd/docker/Dockerfile
+ln -sf Dockerfile.broken docker/Dockerfile
 if ! cqfd --init; then
 	jtest_result pass
 else
@@ -30,7 +30,7 @@ else
 fi
 
 jtest_prepare "run cqfd --init with a Dockerfile symlink should pass"
-ln -sf Dockerfile.orig .cqfd/docker/Dockerfile
+ln -sf Dockerfile.orig docker/Dockerfile
 if cqfd --init; then
 	jtest_result pass
 else
@@ -38,13 +38,13 @@ else
 fi
 
 # restore Dockerfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # backup Cqfdfile
 mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd --init with a nonexistent Dockerfile should fail"
-sed -e "s,\[build\],[build]\ndockerfile='.cqfd/thisshouldfail/Dockerfile'," Cqfdfile.orig >Cqfdfile
+sed -e "s,\[build\],[build]\ndockerfile='docker/thisshouldfail/Dockerfile'," Cqfdfile.orig >Cqfdfile
 if ! cqfd --init; then
 	jtest_result pass
 else
@@ -63,10 +63,10 @@ fi
 mv Cqfdfile.orig Cqfdfile
 
 # backup Dockerfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 
 jtest_prepare "run cqfd --init with same uid/gid dummy user should pass"
-cat .cqfd/docker/Dockerfile.orig <<EOF >>.cqfd/docker/Dockerfile
+cat docker/Dockerfile.orig <<EOF >>docker/Dockerfile
 RUN groupadd -og "${GROUPS[0]}" -f dummy && \
     useradd -s /bin/bash -ou "$UID" -g "${GROUPS[0]}" dummy
 EOF
@@ -84,7 +84,7 @@ else
 fi
 
 # restore Dockerfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd --init; then

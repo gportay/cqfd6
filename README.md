@@ -36,10 +36,10 @@ Just follow these steps:
 * Go into your project's directory
 * Create a [Cqfdfile](Cqfdfile.5.adoc) file
 * Create a [Dockerfile](https://docs.docker.com/reference/dockerfile/) and save
-  it as `.cqfd/docker/Dockerfile`
+  it as `docker/Dockerfile`
 
 The project uses itself to build the documentation and release packages. The
-in-tree files [Cqfdfile](Cqfdfile), the [.cqfd](.cqfd) directory, and the three
+in-tree files [Cqfdfile](Cqfdfile), the [docker](docker) directory, and the three
 cqfd shell scripts — [make-deb.sh](make-deb.sh), [make-pkg.sh](make-pkg.sh),
 and [make-rpm.sh](make-rpm.sh) — provide good examples of how to set up a
 project and add custom scripting. Additional examples can be found in the
@@ -129,7 +129,7 @@ section, each referencing the section of the same name.
 
     [fedora]
     command='make FEDORA=1'
-    dockerfile='.cqfd/fedora/Dockerfile'
+    dockerfile='docker/fedora/Dockerfile'
 
     [debug]
     command='make DEBUG=1'
@@ -247,21 +247,18 @@ Examples:
 
 ## Key files and directories
 
-A cqfd project uses three key files and directories.
-
-The `.cqfd` directory contains the `Dockerfile`s, organized in a specific
-hierarchy. Each build container file is located and accessed according to the
-`dockerfile` build property: `.cqfd/docker/Dockerfile`. This `.cqfd` directory
-is controlled by the `-d` option or the `CQFD_DIR` environment variable.
-
-The `.cqfd` directory mainly serves to locate the root of the cqfd project. The
-root directory is the parent of the `.cqfd` directory, and it is referred to as
-the *project* or *working* directory. This directory is bind-mounted into the
-build container and is controlled by the `-w` option or the `CQFD_WORKDIR`
-environment variable.
+A cqfd project uses two key files and directories.
 
 The `Cqfdfile` file defines the cqfd project information and the build command.
 It is controlled by the `-f` option or the `CQFDFILE` environment variable.
+Also, it serves to locate the root of the cqfd project. The root directory is
+the parent of the `Cqfdfile` file, and it is referred to as the *project* or
+*working* directory. This directory is bind-mounted into the build container
+and is controlled by the `-w` option or the `CQFD_WORKDIR` environment
+variable.
+
+The `Dockerfile` is located according to the `dockerfile` build property,
+relative to the project directory; it defaults to `docker/Dockerfile`.
 
 All these files and directories are interpreted relative to the current working
 directory if specified with a relative path. Additionally, the `--directory`
@@ -274,10 +271,6 @@ directory. The following options allow you to control cqfd configuration files:
 To change the current working directory, use the `--directory` option:
 
     $ cqfd --directory external/directory
-
-To specify an alternate cqfd directory, use the `--cqfd-directory` option:
-
-    $ cqfd --cqfd-directory cqfd_alt
 
 To specify an alternate Cqfdfile, use the `--cqfdfile` option:
 
@@ -295,18 +288,16 @@ Example:
 
     ~/src$ tree out-of-tree-cqfd-files/
     out-of-tree-cqfd-files/
-    ├── cqfd
-    │   └── docker
-    │       └── Dockerfile
-    └── Cqfdfile
+    ├── Cqfdfile
+    └── docker
+        └── Dockerfile
 
-    3 directories, 2 files
+    2 directories, 2 files
     ~/src$ cd buildroot
-    ~/src/buildroot$ cqfd --working-directory . --cqfd-directory ../out-of-tree-cqfd-files/cqfd --cqfdfile ../out-of-tree-cqfd-files/Cqfdfile
+    ~/src/buildroot$ cqfd --working-directory . --cqfdfile ../out-of-tree-cqfd-files/Cqfdfile
     # or sourcing environment from a file
     ~/src/buildroot$ cat environment
     export CQFD_WORKDIR=.
-    export CQFD_DIR=../out-of-tree-cqfd-files/cqfd
     export CQFDFILE=../out-of-tree-cqfd-files/Cqfdfile
     ~/src/buildroot$ source environment
     ~/src/buildroot$ cqfd

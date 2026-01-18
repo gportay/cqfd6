@@ -13,10 +13,10 @@ fi
 rm a/cqfd_a.txt
 
 # backup Dockerfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 
 jtest_prepare "run cqfd run with outdated Dockerfile should fail"
-cat .cqfd/docker/Dockerfile.orig - <<EOF >.cqfd/docker/Dockerfile
+cat docker/Dockerfile.orig - <<EOF >docker/Dockerfile
 RUN echo $RANDOM
 EOF
 if ! cqfd run; then
@@ -28,7 +28,7 @@ fi
 make clean
 
 # restore Dockerfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 jtest_prepare "run cqfd run with argument should run command string"
 # shellcheck disable=SC2181

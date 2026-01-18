@@ -5,12 +5,12 @@
 set -o pipefail
 
 # backup Dockerfile and Cqfdfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd with running host ssh-agent should forward socket to container"
-echo "FROM ubuntu:24.04" >.cqfd/docker/Dockerfile
-echo "RUN apt-get -y update && apt-get -y install openssh-client" >>.cqfd/docker/Dockerfile
+echo "FROM ubuntu:24.04" >docker/Dockerfile
+echo "RUN apt-get -y update && apt-get -y install openssh-client" >>docker/Dockerfile
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='test -S \$SSH_AUTH_SOCK \&\& env'," Cqfdfile.orig >Cqfdfile
 if ! command -v ssh-agent; then
 	jtest_result skip
@@ -60,7 +60,7 @@ fi
 
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd init; then

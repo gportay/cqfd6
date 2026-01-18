@@ -15,10 +15,10 @@ else
 fi
 
 # backup Dockerfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 
 jtest_prepare "run cqfd --init using build_context should use the context directory"
-cp .cqfd/docker/Dockerfile.build_context .cqfd/docker/Dockerfile
+cp docker/Dockerfile.build_context docker/Dockerfile
 cp Cqfdfile-build_context Cqfdfile
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='test -e /tmp/Cqfdfile-build_context'," -i Cqfdfile
 if cqfd --init && cqfd; then
@@ -29,7 +29,7 @@ fi
 
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd --init; then
