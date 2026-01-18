@@ -85,6 +85,8 @@ file's contents at the location of the include statement.
 	the build container, to generate the build artefacts.
 
 *distro (optional)*::
+	The name of the directory containing the Dockerfile. By default,
+	_cqfd6_ uses _"docker"_, and _docker/Dockerfile_ is used.
 	_distro_ is *deprecated*; use _dockerfile_ to set the path to the
 	_Dockerfile_.
 
@@ -108,8 +110,8 @@ file's contents at the location of the include statement.
 
 *dockerfile (optional)*::
 	The path to the _Dockerfile_. The path is relative to the project
-	directory (i.e. the parent directory of _.cqfd_). By default, _cqfd6_
-	uses _.cqfd/docker/Dockerfile_.
+	directory (i.e. the parent directory of _Cqfdfile_). By default, _cqfd6_
+	uses _docker/Dockerfile_.
 
 *docker_build_args (optional)*::
 	A space-separated list of extra arguments used to invoke _docker

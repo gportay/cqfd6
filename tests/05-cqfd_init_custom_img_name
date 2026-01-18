@@ -10,10 +10,10 @@ if [ "$CQFD_RUN_WITH_SUDO" = true ]; then
 fi
 
 # backup Dockerfile and Cqfdfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 mv Cqfdfile Cqfdfile.orig
 
-cp .cqfd/docker/Dockerfile.init_custom_image .cqfd/docker/Dockerfile
+cp docker/Dockerfile.init_custom_image docker/Dockerfile
 cp Cqfdfile-custom_image Cqfdfile
 
 custom_img_name="ubuntu:16.04"
@@ -69,7 +69,7 @@ fi
 
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd --init; then

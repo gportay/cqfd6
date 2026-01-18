@@ -26,8 +26,8 @@ cd "$OLDPWD" || exit 1
 # restore Cqfdfile
 mv Cqfdfile.orig Cqfdfile
 
-# move Makefile, .cqfd and Cqfdfile
-mv Makefile .cqfd Cqfdfile "$subdir"
+# move Makefile, docker and Cqfdfile
+mv Makefile docker Cqfdfile "$subdir"
 
 cd "$subdir" || exit 1
 
@@ -43,8 +43,8 @@ make clean
 # teardown
 cd "$OLDPWD" || exit 1
 
-# moveback Cqfdfile, .cqfd and Makefile
-mv "$subdir/Cqfdfile" "$subdir/.cqfd" "$subdir/Makefile" .
+# moveback Cqfdfile, docker and Makefile
+mv "$subdir/Cqfdfile" "$subdir/docker" "$subdir/Makefile" .
 
 # cleanup
 rmdir -p "$subdir"

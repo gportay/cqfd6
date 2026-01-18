@@ -3,7 +3,7 @@
 # validate the behavior of dockerfile
 
 # backup Dockerfile and Cqfdfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd should use the Dockerfile set in dockerfile"
@@ -46,9 +46,9 @@ rm support/docker/Dockerfile
 rmdir -p subdir/ support/docker
 
 jtest_prepare "run cqfd should use the Dockerfile named Containerfile set in dockerfile"
-echo "FROM ubuntu:16.04" >.cqfd/docker/Containerfile
+echo "FROM ubuntu:16.04" >docker/Containerfile
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='grep ^PRETTY_NAME /etc/os-release'," Cqfdfile.orig >Cqfdfile
-sed -e '/\[build\]/adockerfile=".cqfd/docker/Containerfile"' -i Cqfdfile
+sed -e '/\[build\]/adockerfile="docker/Containerfile"' -i Cqfdfile
 if cqfd --reinit | grep -E "^PRETTY_NAME=\"Ubuntu 16.04(.[[:digit:]]+)? LTS\"$"; then
 	jtest_result pass
 else
@@ -56,9 +56,9 @@ else
 fi
 
 jtest_prepare "run cqfd should with build_context should use the context directory and the Dockerfile named Containerfile set in dockerfile"
-echo "ADD ./Cqfdfile-build_context /tmp/" >>.cqfd/docker/Containerfile
+echo "ADD ./Cqfdfile-build_context /tmp/" >>docker/Containerfile
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='grep ^PRETTY_NAME /etc/os-release \&\& test -e /tmp/Cqfdfile-build_context'," Cqfdfile.orig >Cqfdfile
-sed -e '/\[build\]/adockerfile=".cqfd/docker/Containerfile"' -i Cqfdfile
+sed -e '/\[build\]/adockerfile="docker/Containerfile"' -i Cqfdfile
 sed -e '/\[project\]/abuild_context="."' -i Cqfdfile
 if cqfd --reinit | grep -E "^PRETTY_NAME=\"Ubuntu 16.04(.[[:digit:]]+)? LTS\"$"; then
 	jtest_result pass
@@ -66,11 +66,11 @@ else
 	jtest_result fail
 fi
 # cleanup
-rm .cqfd/docker/Containerfile
+rm docker/Containerfile
 
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd init; then

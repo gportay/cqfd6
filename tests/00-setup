@@ -2,14 +2,14 @@
 #
 # validate the behavior of the skeleton bring-up
 
-jtest_prepare "run cqfd --init without an .cqfd directory should fail"
+jtest_prepare "run cqfd --init without a docker directory should fail"
 if ! cqfd --init; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
 
-mv cqfd .cqfd
+mv cqfd/* . && rmdir cqfd
 
 jtest_prepare "run cqfd --ls without a Cqfdfile should fail"
 if ! cqfd --ls; then

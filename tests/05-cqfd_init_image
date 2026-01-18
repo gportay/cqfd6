@@ -9,8 +9,8 @@ if [ "$CQFD_RUN_WITH_SUDO" = true ]; then
 	cqfd_docker=(sudo "${cqfd_docker[@]}")
 fi
 
-# backup .cqfd and Cqfdfile
-mv .cqfd .cqfd.orig
+# backup docker and Cqfdfile
+mv docker docker.orig
 mv Cqfdfile Cqfdfile.orig
 
 cp Cqfdfile-image Cqfdfile
@@ -38,9 +38,9 @@ else
 	jtest_result fail
 fi
 
-# restore Cqfdfile and .cqfd
+# restore Cqfdfile and docker
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd.orig .cqfd
+mv docker.orig docker
 
 # restore container
 if ! cqfd init; then

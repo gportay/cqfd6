@@ -9,7 +9,7 @@ if [ "$CQFD_RUN_WITH_SUDO" = true ]; then
 	cqfd_docker=(sudo "${cqfd_docker[@]}")
 fi
 
-dh="$(sha256sum .cqfd/docker/Dockerfile | cut -b 1-7)"
+dh="$(sha256sum docker/Dockerfile | cut -b 1-7)"
 image="cqfd-user_invalid-cqfd-test-linux_amd64"
 if uname -m | grep -q "^aarch64$"; then
 	image="cqfd-user_invalid-cqfd-test-linux_arm64"

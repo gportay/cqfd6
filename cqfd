@@ -89,11 +89,9 @@ Options:
                          Set target platform.
     -f or --cqfdfile <file>
                          Use file as config file (default Cqfdfile).
-    -d or --cqfd-directory <directory>
-                         Use directory as cqfd directory (default .cqfd).
     -w or --working-directory <directory>
                          Use directory as working directory (default parent of
-                         .cqfd).
+                         Cqfdfile).
     -C or --directory <directory>
                          Change to the specified working directory.
     -b or --build <flavor>
@@ -1054,14 +1052,15 @@ exec su $cqfd_user -p -c "\$1"
 EOF
 }
 
-## locate_project_dir() - locate directory with Cqfdfile (or .cqfdrc, or .cqfd)
-# upwards
-# stdout: the path to the Cqfdfile (or .cqfdrc, or .cqfd) parent directory
+## locate_project_dir() - locate directory with Cqfdfile (or .cqfdrc, or legacy
+# .cqfd) upwards
+# stdout: the path to the Cqfdfile (or .cqfdrc, or legacy .cqfd) parent
+# directory
 locate_project_dir() {
 	local dir
 
-	if [ -n "$CQFD_DIR" ]; then
-		dir="$(dirname "$CQFD_DIR")"
+	if [ -n "$CQFDFILE" ]; then
+		dir="$(dirname "$CQFDFILE")"
 		realpath "$dir"
 		return
 	fi
@@ -1099,20 +1098,24 @@ load_config() {
 		die "Not a cqfd project (or any of the parent directories): Cqfdfile"
 	fi
 
+	local dockerdir
+	for dockerdir in "$project_dir/.cqfd" "$project_dir"; do
+		if [ -e "$dockerdir" ]; then
+			break
+		fi
+	done
+	# make an absolute path and check if it is a directory
+	if ! dockerdir="$(realpath "$dockerdir")" || \
+	   [ ! -d "$dockerdir" ]; then
+		die "$dockerdir: Missing or not a directory!"
+	fi
+
 	local workdir
 	workdir="${CQFD_WORKDIR:-$PWD}"
 	# make an absolute path and check if it is a directory
 	if ! workdir="$(realpath "$workdir")" || \
 	   [ ! -d "$workdir" ]; then
-		die ".cqfd: Missing or not a directory!"
-	fi
-
-	local cqfddir
-	cqfddir="${CQFD_DIR:-$project_dir/.cqfd}"
-	# make an absolute path and check if it is a directory
-	if ! cqfddir="$(realpath "$cqfddir")" || \
-	   [ ! -d "$cqfddir" ]; then
-		cqfddir="$workdir"
+		die "$workdir: Missing or not a directory!"
 	fi
 
 	local cqfdfile
@@ -1294,7 +1297,7 @@ load_config() {
 			project_image="$project_custom_img_name"
 			# set default Dockerfile if dockerfile= unspecified
 			if [ -z "$build_dockerfile" ]; then
-				build_dockerfile="$cqfddir/docker/Dockerfile"
+				build_dockerfile="$dockerdir/docker/Dockerfile"
 			fi
 			# the Dockerfile does not exist
 			if ! cqfd_dockerfile="$(cd "$project_dir" && \
@@ -1320,7 +1323,7 @@ load_config() {
 
 		# set default Dockerfile if dockerfile= unspecified
 		if [ -z "$build_dockerfile" ]; then
-			build_dockerfile="$cqfddir/docker/Dockerfile"
+			build_dockerfile="$dockerdir/docker/Dockerfile"
 		fi
 		# the Dockerfile does not exist
 		if ! cqfd_dockerfile="$(cd "$project_dir" && \
@@ -1556,10 +1559,6 @@ while [ $# -gt 0 ]; do
 	-w|--working-directory)
 		shift
 		CQFD_WORKDIR="$1"
-		;;
-	-d|--cqfd-directory)
-		shift
-		CQFD_DIR="$1"
 		;;
 	-f|--cqfdfile)
 		shift

@@ -10,12 +10,12 @@ if [ "$CQFD_RUN_WITH_SUDO" = true ]; then
 fi
 
 # backup Dockerfile and Cqfdfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd run with path and busybox su -c should set PATH"
 sed -e '/\[build\]/apath="/opt/cqfd/bin:/usr/sbin:/usr/bin:/sbin:/bin"' Cqfdfile.orig >Cqfdfile
-cat <<EOF >.cqfd/docker/Dockerfile
+cat <<EOF >docker/Dockerfile
 FROM alpine:3.20
 RUN apk update && apk upgrade
 RUN apk add shadow
@@ -44,7 +44,7 @@ else
 fi
 
 jtest_prepare "run cqfd run with path and su -c should set PATH"
-cat <<EOF >.cqfd/docker/Dockerfile
+cat <<EOF >docker/Dockerfile
 FROM ubuntu:16.04
 EOF
 if [ "${cqfd_docker[-1]}" = "podman" ]; then
@@ -71,7 +71,7 @@ else
 fi
 
 jtest_prepare "run cqfd run with path and su --session-command should set PATH"
-cat <<EOF >.cqfd/docker/Dockerfile
+cat <<EOF >docker/Dockerfile
 FROM ubuntu:24.04
 EOF
 if [ "${cqfd_docker[-1]}" = "podman" ]; then
@@ -98,7 +98,7 @@ else
 fi
 
 jtest_prepare "run cqfd run with path and sudo should set PATH"
-cat <<EOF >.cqfd/docker/Dockerfile
+cat <<EOF >docker/Dockerfile
 FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends sudo
@@ -126,7 +126,7 @@ else
 	fi
 fi
 
-cat <<EOF >.cqfd/docker/Dockerfile
+cat <<EOF >docker/Dockerfile
 FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends sudo
@@ -149,7 +149,7 @@ fi
 
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd init; then

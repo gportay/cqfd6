@@ -7,8 +7,8 @@ set -o pipefail
 workdir="workingdir"
 mkdir -p "$workdir"
 
-# move .cqfd and Cqfdfile
-mv .cqfd "$workdir/.cqfd"
+# move docker and Cqfdfile
+mv docker "$workdir/docker"
 mv Cqfdfile "$workdir/Cqfdfile"
 
 cd "$workdir" || exit 1
@@ -99,9 +99,9 @@ mv Cqfdfile.orig Cqfdfile
 
 cd "$OLDPWD" || exit 1
 
-# moveback Cqfdfile and .cqfd
+# moveback Cqfdfile and docker
 mv "$workdir/Cqfdfile" Cqfdfile
-mv "$workdir/.cqfd" .cqfd
+mv "$workdir/docker" docker
 
 # cleanup
 rmdir -p "$workdir"

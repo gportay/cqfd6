@@ -13,7 +13,7 @@ fi
 mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd --deinit with a nonexistent Dockerfile should fail"
-sed -e "s,\[build\],[build]\ndockerfile='.cqfd/thisshouldfail/Dockerfile'," Cqfdfile.orig >Cqfdfile
+sed -e "s,\[build\],[build]\ndockerfile='docker/thisshouldfail/Dockerfile'," Cqfdfile.orig >Cqfdfile
 if ! cqfd --deinit; then
 	jtest_result pass
 else

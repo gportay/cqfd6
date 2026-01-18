@@ -81,11 +81,8 @@ If a program is given instead of a command, the _--exec_ command is assumed.
 *-f* or *--cqfdfile FILE*::
 	Use file as config file (default _Cqfdfile_).
 
-*-d* or *--cqfd-directory DIR*::
-	Use directory as cqfd directory (default _.cqfd_).
-
 *-w* or *--working-directory DIR*::
-	Use directory as working directory (default parent of _.cqfd_).
+	Use directory as working directory (default parent of _Cqfdfile_).
 
 *-C* or *--directory DIR*::
 	Change to the specified working directory.
@@ -113,10 +110,7 @@ If a program is given instead of a command, the _--exec_ command is assumed.
 == ENVIRONMENT VARIABLES
 
 *CQFD_WORKDIR*::
-	Directory used as working directory (default parent of _.cqfd_).
-
-*CQFD_DIR*::
-	Directory used as cqfd directory (default _.cqfd_).
+	Directory used as working directory (default parent of _Cqfdfile_).
 
 *CQFDFILE*::
 	File used as config file (default _Cqfdfile_).
@@ -193,10 +187,7 @@ If a program is given instead of a command, the _--exec_ command is assumed.
 *Cqfdfile*::
 	Project information config file (see *Cqfdfile(5)*).
 
-*.cqfd*::
-	Project data directory.
-
-*.cqfd/docker/Dockerfile*::
+*docker/Dockerfile*::
 	Default docker config file (see *Dockerfile(5)*).
 
 == PATCHES

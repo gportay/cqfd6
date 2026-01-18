@@ -5,10 +5,10 @@
 set -o pipefail
 
 # backup Dockefile and Cqfdfile
-mv .cqfd/docker/Dockerfile .cqfd/docker/Dockerfile.orig
+mv docker/Dockerfile docker/Dockerfile.orig
 mv Cqfdfile Cqfdfile.orig
 
-cp .cqfd/docker/Dockerfile.platform .cqfd/docker/Dockerfile
+cp docker/Dockerfile.platform docker/Dockerfile
 cp Cqfdfile-platform Cqfdfile
 
 jtest_prepare "run cqfd with FROM --platform=linux/arm64 in Dockerfile should run linux/arm64 docker platform"
@@ -19,7 +19,7 @@ else
 fi
 # restore Cqfdfile and Dockerfile
 mv Cqfdfile.orig Cqfdfile
-mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
+mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
 if ! cqfd --init; then

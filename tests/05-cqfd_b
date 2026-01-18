@@ -8,7 +8,7 @@ set -o pipefail
 mv Cqfdfile Cqfdfile.orig
 
 sed -e "/\[foo\]/,/^$/s,^command=.*$,command='grep ^NAME /etc/os-release'," Cqfdfile.orig >Cqfdfile
-sed -e "s,\[foo\],[foo]\ndockerfile='.cqfd/fedora/Dockerfile'," -i Cqfdfile
+sed -e "s,\[foo\],[foo]\ndockerfile='docker/fedora/Dockerfile'," -i Cqfdfile
 
 jtest_prepare "run cqfd with build flavor should pass"
 if cqfd -b foo | grep "^NAME=\"Fedora Linux\"$"; then
