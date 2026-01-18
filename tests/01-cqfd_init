@@ -44,7 +44,7 @@ mv .cqfd/docker/Dockerfile.orig .cqfd/docker/Dockerfile
 mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd --init with a nonexistent Dockerfile should fail"
-sed -e "s/\[build\]/[build]\ndistro='thisshouldfail'/" Cqfdfile.orig >Cqfdfile
+sed -e "s,\[build\],[build]\ndockerfile='.cqfd/thisshouldfail/Dockerfile'," Cqfdfile.orig >Cqfdfile
 if ! cqfd --init; then
 	jtest_result pass
 else
