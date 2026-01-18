@@ -129,7 +129,7 @@ section, each referencing the section of the same name.
 
     [fedora]
     command='make FEDORA=1'
-    distro='fedora'
+    dockerfile='.cqfd/fedora/Dockerfile'
 
     [debug]
     command='make DEBUG=1'
@@ -140,7 +140,7 @@ section, each referencing the section of the same name.
     files='myprogram'
 
 A flavor will typically redefine some keys of the build section: `command`,
-`files`, `archive`, `distro`.
+`files`, `archive`, `dockerfile`.
 
 ### Manual page
 
@@ -251,8 +251,8 @@ A cqfd project uses three key files and directories.
 
 The `.cqfd` directory contains the `Dockerfile`s, organized in a specific
 hierarchy. Each build container file is located and accessed according to the
-`distro` build property: `.cqfd/$distro/Dockerfile`. This `.cqfd` directory is
-controlled by the `-d` option or the `CQFD_DIR` environment variable.
+`dockerfile` build property: `.cqfd/docker/Dockerfile`. This `.cqfd` directory
+is controlled by the `-d` option or the `CQFD_DIR` environment variable.
 
 The `.cqfd` directory mainly serves to locate the root of the cqfd project. The
 root directory is the parent of the `.cqfd` directory, and it is referred to as
@@ -355,7 +355,7 @@ use:
 
     $ cqfd --deinit
 
-If a flavor redefines the distro key of the build section, use:
+If a flavor redefines the dockerfile key of the build section, use:
 
     $ cqfd --build fedora --deinit
 
