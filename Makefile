@@ -4,13 +4,14 @@ PREFIX ?= /usr/local
 VERSION ?= $(shell bash cqfd --version)
 COMPAT ?= $(shell bash cqfd --compatibility)
 
-.PHONY: all help man install uninstall test tests check clean maintainer-clean sources FORCE
+.PHONY: all help doc man install uninstall test tests check clean maintainer-clean sources FORCE
 
 all:	help
 
 help:
 	@echo "Available make targets:"
 	@echo "   help:             This help message"
+	@echo "   doc:              Generate documentation"
 	@echo "   man:              Generate manual pages"
 	@echo "   install:          Install script, manual pages, doc and resources"
 	@echo "   uninstall:        Remove script, manual pages, doc and resources"
@@ -19,6 +20,9 @@ help:
 	@echo "   clean:            Clean temporary files"
 	@echo "   maintainer-clean: Delete almost everything"
 	@echo "   sources:          Make sources needed for packaging"
+
+doc:
+	$(MAKE) -C $@ html
 
 man: cqfd.1.gz Cqfdfile.5.gz
 
@@ -91,6 +95,7 @@ check:
 	@$(MAKE) -C tests check
 
 clean:
+	$(MAKE) -C doc $@
 	rm -f cqfd.1.gz Cqfdfile.5.gz gportay-cqfd6.tar.xz
 
 maintainer-clean: clean
