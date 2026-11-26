@@ -1,4 +1,4 @@
-![cqfd logo](./doc/cqfd6_logo.png?raw=true)
+![cqfd logo](./doc/cqfd6_logo.svg?raw=true)
 
 # What are cqfd and cqfd6?
 

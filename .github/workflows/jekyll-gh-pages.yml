@@ -8,7 +8,7 @@ on:
     paths:
       - README.md
       - CHANGELOG.md
-      - doc/*.png
+      - doc/*.svg
       - .github/workflows/jekyll-gh-pages.yml
 
   # Allows you to run this workflow manually from the Actions tab
