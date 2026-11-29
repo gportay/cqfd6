@@ -140,7 +140,7 @@ jtest_log()
 		;;
 	esac
 
-	line=$(_colorize "$color" "[$(date +%T)|$level] $*")
+	line="$(_colorize "$color" "[$(date +%T)|$level] $*")"
 	echo -e "$line"
 }
 
@@ -179,13 +179,13 @@ jtest_result()
 
 	case "$status" in
 	pass)
-		status=$(_colorize green "PASS")
+		status="$(_colorize green "PASS")"
 		;;
 	fail)
-		status=$(_colorize red "FAIL")
+		status="$(_colorize red "FAIL")"
 		;;
 	skip)
-		status=$(_colorize yellow2 "SKIP")
+		status="$(_colorize yellow2 "SKIP")"
 		;;
 	esac
 
