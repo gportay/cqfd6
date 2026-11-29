@@ -4,8 +4,18 @@ on:
   workflow_dispatch:
   push:
     branches: [ "master", "main" ]
+    paths:
+    - Makefile
+    - bash-completion
+    - cqfd
+    - tests/**
   pull_request:
     branches: [ "master", "main" ]
+    paths:
+    - Makefile
+    - bash-completion
+    - cqfd
+    - tests/**
 
 jobs:
   lint:
