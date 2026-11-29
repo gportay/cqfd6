@@ -33,6 +33,7 @@ Just follow these steps:
 
 * [Install requirements](#requirements)
 * [Install cqfd from source](#installingremoving-cqfd6)
+  or [Build and install package](#building-and-installing-packages)
 * Go into your project's directory
 * Create a [Cqfdfile](Cqfdfile.5.adoc) file
 * Create a [Dockerfile](https://docs.docker.com/reference/dockerfile/) and save
@@ -387,6 +388,8 @@ The Makefile honors both **PREFIX** (__/usr/local__) and **DESTDIR**
 
     $ make install PREFIX=/opt
     $ make install PREFIX=/usr DESTDIR=package
+
+## Building and installing package
 
 ### Arch Linux or Manjaro
 
