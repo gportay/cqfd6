@@ -1067,12 +1067,6 @@ locate_project_dir() {
 
 	dir="$PWD"
 	while [ "$dir" != "/" ]; do
-		if [ -d "$dir/.cqfd" ]; then
-			warn_deprecated ".cqfd is deprecated, move directory" \
-					"content to the parent directory."
-			realpath "$dir"
-			return
-		fi
 		if [ -e "$dir/.cqfdrc" ]; then
 			warn_deprecated ".cqfdrc is deprecated, rename file" \
 					"to Cqfdfile."
@@ -1080,6 +1074,12 @@ locate_project_dir() {
 			return
 		fi
 		if [ -e "$dir/Cqfdfile" ] || [ -e "$dir/cqfdfile" ]; then
+			realpath "$dir"
+			return
+		fi
+		if [ -d "$dir/.cqfd" ]; then
+			warn_deprecated ".cqfd is deprecated, move directory" \
+					"content to the parent directory."
 			realpath "$dir"
 			return
 		fi
