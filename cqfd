@@ -35,7 +35,7 @@ compat() {
 	echo "$compat"
 }
 
-PROGNAME=$(basename "$0")
+PROGNAME="$(basename "$0")"
 VERSION=6
 COMPAT="${CQFD_COMPAT:-$(compat "$VERSION")}"
 cqfd_user="${USER:-builder}"
@@ -759,7 +759,7 @@ docker_run() {
 			if echo "$group" | grep -qE ":[0-9]+$"; then
 				CQFD_GROUPS+=("$group")
 			else
-				id=$(awk -F: "\$1 == \"$group\" { print \$3 }" /etc/group)
+				id="$(awk -F: "\$1 == \"$group\" { print \$3 }" /etc/group)"
 				CQFD_GROUPS+=("$group:$id")
 			fi
 		done
@@ -815,7 +815,7 @@ docker_run() {
 	args+=(--volume "$workdir:$workdir" --workdir "$workdir")
 
 	# Create and bind mount the entrypoint
-	tmp_entrypoint=$(mktemp /tmp/cqfd-entrypoint.XXXXXX)
+	tmp_entrypoint="$(mktemp /tmp/cqfd-entrypoint.XXXXXX)"
 	trap 'rm -f "$tmp_entrypoint"' EXIT
 	make_entrypoint "$tmp_entrypoint"
 	chmod 0755 "$tmp_entrypoint"
@@ -851,10 +851,10 @@ make_archive() {
 	done
 
 	# template the generated archive's filename
-	git_short=$(git rev-parse --short HEAD 2>/dev/null || echo unset)
-	git_long=$(git rev-parse HEAD 2>/dev/null || echo unset)
-	date_rfc3339=$(date +"%Y-%m-%d")
-	date_unix=$(date +%s)
+	git_short="$(git rev-parse --short HEAD 2>/dev/null || echo unset)"
+	git_long="$(git rev-parse HEAD 2>/dev/null || echo unset)"
+	date_rfc3339="$(date +"%Y-%m-%d")"
+	date_unix="$(date +%s)"
 
 	# default name for the archive if not set
 	if [ -z "$release_archive" ]; then
@@ -862,7 +862,7 @@ make_archive() {
 	fi
 
 	# shellcheck disable=SC2001
-	release_archive=$(echo "$release_archive" |
+	release_archive="$(echo "$release_archive" |
 		sed -e 's!%%!%!g;
 			s!%Gh!'"$git_short"'!g;
 			s!%GH!'"$git_long"'!g;
@@ -870,7 +870,7 @@ make_archive() {
 			s!%Du!'"$date_unix"'!g;
 			s!%Po!'"$project_org"'!g;
 			s!%Pn!'"$project_name"'!g;
-			s!%Cf!'"$flavor"'!g;')
+			s!%Cf!'"$flavor"'!g;')"
 
 	# also replace variable names - beware with eval
 	eval "release_archive=$release_archive"
@@ -1095,7 +1095,7 @@ locate_project_dir() {
 load_config() {
 	# get the project directory
 	local project_dir
-	if ! project_dir=$(locate_project_dir); then
+	if ! project_dir="$(locate_project_dir)"; then
 		die "Not a cqfd project (or any of the parent directories): Cqfdfile"
 	fi
 
@@ -1330,21 +1330,21 @@ load_config() {
 		Po="$project_org"
 		Pn="$project_name"
 		Dp="$cqfd_platform"
-		Dh=$(sha256sum "$cqfd_dockerfile" | cut -b 1-7)
-		DH=$(sha256sum "$cqfd_dockerfile" | cut -b 1-64)
+		Dh="$(sha256sum "$cqfd_dockerfile" | cut -b 1-7)"
+		DH="$(sha256sum "$cqfd_dockerfile" | cut -b 1-64)"
 		Bd="${build_distro:-docker}"
 		# set default tag if tag= unspecified
 		if ! [ "$project_tag" ]; then
 			project_tag="%Po-%Pn-%Dp-%Bd"
 		fi
 		# shellcheck disable=SC2001
-		cqfd_image=$(sed -e 's!%Un!'"$Un"'!g;
-			             s!%Po!'"$Po"'!g;
-			             s!%Pn!'"$Pn"'!g;
-			             s!%Dp!'"$Dp"'!g;
-			             s!%Dh!'"$Dh"'!g;
-			             s!%DH!'"$DH"'!g;
-			             s!%Bd!'"$Bd"'!g;' <<<"$project_tag")
+		cqfd_image="$(sed -e 's!%Un!'"$Un"'!g;
+			              s!%Po!'"$Po"'!g;
+			              s!%Pn!'"$Pn"'!g;
+			              s!%Dp!'"$Dp"'!g;
+			              s!%Dh!'"$Dh"'!g;
+			              s!%DH!'"$DH"'!g;
+			              s!%Bd!'"$Bd"'!g;' <<<"$project_tag")"
 		cqfd_image="$(sanitize "cqfd-$Un-$cqfd_image:$Dh")"
 	fi
 
