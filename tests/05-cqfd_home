@@ -70,7 +70,6 @@ val1="value-$RANDOM"
 val2="value-$RANDOM"
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='echo -n \$FOO \$HOME'," Cqfdfile.orig >Cqfdfile
 sed -e "/\[build\]/adocker_run_args=\"--env FOO=$val1 --env HOME=$val2\"" -i Cqfdfile
-EOF
 # shellcheck disable=SC2016
 if cqfd | grep "^$val1 $val2$"; then
 	jtest_result pass
