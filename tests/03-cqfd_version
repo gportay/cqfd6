@@ -11,7 +11,7 @@ else
 fi
 
 jtest_prepare "run cqfd --version should produce a version output"
-if grep -qE "^[0-9.]+(-[a-z]+)?\$" --version; then
+if grep -qE "^[0-9.]+(-[a-z]+)?\$" version; then
 	jtest_result pass
 else
 	jtest_result fail
