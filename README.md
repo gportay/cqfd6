@@ -32,7 +32,7 @@ similar to the CLI of `sudo`.
 Just follow these steps:
 
 * [Install requirements](#requirements)
-* [Install cqfd](#installingremoving-cqfd6)
+* [Install cqfd from source](#installingremoving-cqfd6)
 * Go into your project's directory
 * Create a [Cqfdfile](Cqfdfile.5.adoc) file
 * Create a [Dockerfile](https://docs.docker.com/reference/dockerfile/) and save
@@ -367,50 +367,6 @@ workstation:
 -  Docker
 
 ## Installing/removing cqfd6
-
-### From packages
-
-#### Arch Linux or Manjaro
-
-First download the package:
-
-    $ curl https://github.com/gportay/cqfd6/releases/download/v6/cqfd6-6-1-any.pkg.tar.zst
-
-Then, install it using the package manager:
-
-    $ sudo pacman -U ./cqfd6-6-1-any.pkg.tar.zst
-
-_Note_: Uninstall it using the package manager:
-
-    $ sudo pacman -R cqfd6
-
-#### Debian or Ubuntu
-
-First download the package:
-
-    $ curl https://github.com/gportay/cqfd6/releases/download/v6/cqfd6_6_all.deb
-
-Then, install it using the package manager:
-
-    $ sudo dpkg -i ./cqfd6_6_all.deb
-
-_Note_: Uninstall it using the package manager:
-
-    $ sudo dpkg -r cqfd6
-
-#### Red Hat Linux or Fedora
-
-First download the package:
-
-    $ curl https://github.com/gportay/cqfd6/releases/download/v6/cqfd6-6-1.noarch.rpm
-
-Then, install it using the package manager:
-
-    $ sudo dnf install ./cqfd6-6-1.noarch.rpm
-
-_Note_: Uninstall it using the package manager:
-
-    $ sudo dnf remove cqfd6
 
 ### From source
 
