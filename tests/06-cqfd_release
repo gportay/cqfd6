@@ -5,7 +5,7 @@
 set -o pipefail
 
 # backup Cqfdfile
-mv Cqfdfile Cqfdfile.orig
+cp Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd release without files parameter should fail"
 if ! cqfd release; then
@@ -13,8 +13,6 @@ if ! cqfd release; then
 else
 	jtest_result fail
 fi
-
-cp Cqfdfile.orig Cqfdfile
 
 jtest_prepare "run cqfd release with a files parameter should pass"
 files=(a/cqfd_a.txt a/b/c/cqfd_c.txt a/b/cqfd_b.txt)

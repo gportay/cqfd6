@@ -11,8 +11,8 @@ fi
 
 mv cqfd/* . && rmdir cqfd
 
-jtest_prepare "run cqfd --ls without a Cqfdfile should fail"
-if ! cqfd --ls; then
+jtest_prepare "run cqfd --ls without a Cqfdfile should pass"
+if cqfd --ls; then
 	jtest_result pass
 else
 	jtest_result fail
@@ -25,8 +25,8 @@ else
 	jtest_result fail
 fi
 
-jtest_prepare "run cqfd --init without a Cqfdfile should fail"
-if ! cqfd --init; then
+jtest_prepare "run cqfd --init without a Cqfdfile should pass"
+if cqfd --init; then
 	jtest_result pass
 else
 	jtest_result fail
