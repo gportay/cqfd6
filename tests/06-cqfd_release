@@ -4,15 +4,15 @@
 
 set -o pipefail
 
-# backup Cqfdfile
-mv Cqfdfile Cqfdfile.orig
-
 jtest_prepare "run cqfd release without files parameter should fail"
 if ! cqfd release; then
 	jtest_result pass
 else
 	jtest_result fail
 fi
+
+# backup Cqfdfile
+mv Cqfdfile Cqfdfile.orig
 
 cp Cqfdfile.orig Cqfdfile
 
