@@ -80,7 +80,6 @@ If a program is given instead of a command, the _--exec_ command is assumed.
 
 *-f* or *--cqfdfile FILE*::
 	Use file as config file (default _Cqfdfile_).
-	_--cqfdrc-file_ is a *deprecated* alias.
 
 *-d* or *--cqfd-directory DIR*::
 	Use directory as cqfd directory (default _.cqfd_).
