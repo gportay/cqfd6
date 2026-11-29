@@ -10,7 +10,7 @@ mv Cqfdfile Cqfdfile.orig
 
 jtest_prepare "run cqfd with ENTRYPOINT in Dockerfile should pass"
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='true'," Cqfdfile.orig >Cqfdfile
-cat docker/Dockerfile.orig - <<EOF >>docker/Dockerfile
+cat docker/Dockerfile.orig - <<EOF >docker/Dockerfile
 ENTRYPOINT ["false"]
 EOF
 if cqfd --reinit; then
@@ -21,7 +21,7 @@ fi
 
 jtest_prepare "run cqfd with WORKDIR in Dockerfile should pass"
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='pwd'," Cqfdfile.orig >Cqfdfile
-cat docker/Dockerfile.orig - <<EOF >>docker/Dockerfile
+cat docker/Dockerfile.orig - <<EOF >docker/Dockerfile
 WORKDIR /mnt
 EOF
 if cqfd --reinit | grep "^$PWD$"; then
@@ -32,7 +32,7 @@ fi
 
 jtest_prepare "run cqfd with USER in Dockerfile should pass"
 sed -e "/\[build\]/,/^$/s,^command=.*$,command='id -un'," Cqfdfile.orig >Cqfdfile
-cat docker/Dockerfile.orig - <<EOF >>docker/Dockerfile
+cat docker/Dockerfile.orig - <<EOF >docker/Dockerfile
 USER nobody
 EOF
 if cqfd --reinit | grep "^nobody$"; then
