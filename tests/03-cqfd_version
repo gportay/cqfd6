@@ -3,7 +3,6 @@
 # validate the behavior of --version command
 
 jtest_prepare "run cqfd --version should exit success"
-# shellcheck disable=SC2094
 if cqfd --version >version; then
 	jtest_result pass
 else
