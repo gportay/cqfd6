@@ -1278,6 +1278,10 @@ load_config() {
 	if [ -n "$build_distro" ]; then
 		warn_deprecated "distro is deprecated, use dockerfile to set" \
 				"path to the Dockerfile."
+		# backward compatibility if dockerfile= unspecified
+		if [ -z "$build_dockerfile" ]; then
+			build_dockerfile="docker/$build_distro/Dockerfile"
+		fi
 	fi
 
 	# warn if using legacy variable custom_img_name
@@ -1290,7 +1294,7 @@ load_config() {
 			project_image="$project_custom_img_name"
 			# set default Dockerfile if dockerfile= unspecified
 			if [ -z "$build_dockerfile" ]; then
-				build_dockerfile="$cqfddir/${build_distro:-docker}/Dockerfile"
+				build_dockerfile="$cqfddir/docker/Dockerfile"
 			fi
 			# the Dockerfile does not exist
 			if ! cqfd_dockerfile="$(cd "$project_dir" && \
@@ -1313,11 +1317,10 @@ load_config() {
 		local Dp
 		local Dh
 		local DH
-		local Bd
 
 		# set default Dockerfile if dockerfile= unspecified
 		if [ -z "$build_dockerfile" ]; then
-			build_dockerfile="$cqfddir/${build_distro:-docker}/Dockerfile"
+			build_dockerfile="$cqfddir/docker/Dockerfile"
 		fi
 		# the Dockerfile does not exist
 		if ! cqfd_dockerfile="$(cd "$project_dir" && \
@@ -1332,10 +1335,9 @@ load_config() {
 		Dp="$cqfd_platform"
 		Dh="$(sha256sum "$cqfd_dockerfile" | cut -b 1-7)"
 		DH="$(sha256sum "$cqfd_dockerfile" | cut -b 1-64)"
-		Bd="${build_distro:-docker}"
 		# set default tag if tag= unspecified
 		if ! [ "$project_tag" ]; then
-			project_tag="%Po-%Pn-%Dp-%Bd"
+			project_tag="%Po-%Pn-%Dp"
 		fi
 		# shellcheck disable=SC2001
 		cqfd_image="$(sed -e 's!%Un!'"$Un"'!g;
@@ -1343,8 +1345,7 @@ load_config() {
 			              s!%Pn!'"$Pn"'!g;
 			              s!%Dp!'"$Dp"'!g;
 			              s!%Dh!'"$Dh"'!g;
-			              s!%DH!'"$DH"'!g;
-			              s!%Bd!'"$Bd"'!g;' <<<"$project_tag")"
+			              s!%DH!'"$DH"'!g;' <<<"$project_tag")"
 		cqfd_image="$(sanitize "cqfd-$Un-$cqfd_image:$Dh")"
 	fi
 
