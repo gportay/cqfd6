@@ -59,18 +59,16 @@ else
 	jtest_result fail
 fi
 
-# restore Cqfdfile
-mv Cqfdfile.orig Cqfdfile
-
 # backup Dockerfile
 mv docker/Dockerfile docker/Dockerfile.orig
 
 jtest_prepare "run cqfd --init with same uid/gid dummy user should pass"
+sed -e "/\[build\]/,/^$/s,^command=.*$,command=\"id -un\"," Cqfdfile.orig >Cqfdfile
 cat docker/Dockerfile.orig - <<EOF >docker/Dockerfile
 RUN groupadd -og "${GROUPS[0]}" -f dummy && \
     useradd -s /bin/bash -ou "$UID" -g "${GROUPS[0]}" dummy
 EOF
-if cqfd --init; then
+if cqfd --reinit | grep "^dummy$"; then
 	jtest_result pass
 else
 	jtest_result fail
@@ -83,7 +81,8 @@ else
 	jtest_result pass
 fi
 
-# restore Dockerfile
+# restore Cqfdfile and Dockerfile
+mv Cqfdfile.orig Cqfdfile
 mv docker/Dockerfile.orig docker/Dockerfile
 
 # restore container
