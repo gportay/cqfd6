@@ -20,7 +20,7 @@ files='AUTHORS \
 '
 
 [sphinx]
-dockerfile='.cqfd/sphinx/Dockerfile'
+dockerfile='docker/sphinx/Dockerfile'
 command='make -C doc html'
 
 [deb]
